@@ -1,4 +1,4 @@
-"""
+ """
 Flask Application — Agentic AI Health Symptom Checker
 Powered by IBM Granite via IBM watsonx.ai (IBM Cloud Lite)
 """
@@ -137,7 +137,7 @@ def list_symptoms():
 
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", 5000))
+    port = int(os.getenv("PORT", 5001))
     debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
     print(f"\nAI Health Symptom Checker starting on http://localhost:{port}")
     print(f"   IBM Granite Active: {agent._ready}")
