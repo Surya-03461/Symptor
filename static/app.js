@@ -202,7 +202,7 @@ function appendAssistantMessage(data) {
     : '<span class="source-badge source-db">Medical Database</span>';
 
   const symptomsLabel = matched_symptoms && matched_symptoms.length
-    ? `Detected: <strong>${matched_symptoms.join(', ')}</strong> · `
+    ? `Detected: <strong>${escapeHtml(matched_symptoms.join(', '))}</strong> · `
     : '';
 
   const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -212,8 +212,8 @@ function appendAssistantMessage(data) {
 }
 
 function formatMessageText(text) {
-  // Convert markdown-style **bold** to <strong>
-  let formatted = text
+  // Escape untrusted text first, then safely convert markdown-style **bold**.
+  let formatted = escapeHtml(String(text))
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\n/g, '<br/>');
   return formatted;
@@ -225,8 +225,8 @@ function showUrgencyAlert(urgency, urgencyInfo) {
   if (!urgencyInfo) return;
   urgencyAlert.className = `urgency-alert level-${urgency}`;
   urgencyAlert.innerHTML = `
-    <span>${urgencyInfo.label || ''}</span>
-    <span>${urgencyInfo.description || ''}</span>
+    <span>${escapeHtml(String(urgencyInfo.label || ''))}</span>
+    <span>${escapeHtml(String(urgencyInfo.description || ''))}</span>
   `;
   urgencyAlert.classList.remove('hidden');
 }
