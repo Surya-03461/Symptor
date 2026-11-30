@@ -1,4 +1,4 @@
- """
+"""
 Flask Application — Agentic AI Health Symptom Checker
 Powered by IBM Granite via IBM watsonx.ai (IBM Cloud Lite)
 """
