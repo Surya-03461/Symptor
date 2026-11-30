@@ -137,7 +137,7 @@ def list_symptoms():
 
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", 5001))
+    port = int(os.getenv("PORT", 5010))
     debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
     print(f"\nAI Health Symptom Checker starting on http://localhost:{port}")
     print(f"   IBM Granite Active: {agent._ready}")
